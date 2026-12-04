@@ -1,0 +1,54 @@
+[project]
+name = "research-output-harvester"
+version = "1.0.0"
+description = "Deduplicated publication register for a university research office, built from the OpenAlex snapshot, the Crossref public data file and the institutional repository (OAI-PMH)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
+classifiers = [
+  "Private :: Do Not Upload",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "duckdb>=2.0.1",
+  "psycopg[binary]>=3.3",
+  "httpx>=0.29",
+  "defusedxml>=0.7.1",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+roh = "roh.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.9",
+  "pgserver>=0.1.4",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roh"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "C4", "PTH"]
+# RUF001-003: multilingual text is the point here, so "ambiguous" letters are intended.
+# SIM905: word lists are written as one string and split, which reads better than a list.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "postgres: needs PostgreSQL (TEST_DATABASE_URL, or the pgserver package from the dev group)",
+]

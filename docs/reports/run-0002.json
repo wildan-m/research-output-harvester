@@ -1,0 +1,154 @@
+{
+  "run": {
+    "id": 2,
+    "started_at": "2026-12-04T22:07:03+00:00",
+    "finished_at": "2026-12-04T22:07:03+00:00",
+    "stages": [
+      "openalex",
+      "repository",
+      "crossref",
+      "link"
+    ]
+  },
+  "stages": {
+    "openalex": {
+      "manifest_date": "2026-09-14",
+      "files": 6,
+      "bytes": 1043447,
+      "lines_scanned": 756,
+      "candidates": 5,
+      "selected": 5,
+      "new": 1,
+      "changed": 1,
+      "unchanged": 3,
+      "deleted": 1,
+      "watermark": "2026-09-14",
+      "warnings": [],
+      "seconds": 0.03
+    },
+    "repository": {
+      "granularity": "YYYY-MM-DD",
+      "requests": 2,
+      "token_restarts": 0,
+      "harvested": 4,
+      "selected": 3,
+      "new": 1,
+      "changed": 1,
+      "unchanged": 1,
+      "deleted": 1,
+      "watermark": "2026-09-10",
+      "seconds": 0.01
+    },
+    "crossref": {
+      "new": 1,
+      "changed": 0,
+      "unchanged": 0,
+      "selected": 0,
+      "warnings": [],
+      "dump": "unchanged since its last scan, not read again",
+      "watermark": "april-2026:2:1022261",
+      "api": {
+        "asked": 1,
+        "found": 1,
+        "not_found": 0
+      },
+      "seconds": 0.0
+    },
+    "link": {
+      "records": 44,
+      "doi_edges": 19,
+      "relation_edges": 3,
+      "fuzzy_edges": 5,
+      "decision_edges": 0,
+      "candidate_pairs": 42,
+      "review_pairs": 2,
+      "rejected": 0,
+      "held_doi_conflict": 2,
+      "works": 18,
+      "multi_record_works": 15,
+      "created": 1,
+      "updated": 1,
+      "unchanged": 16,
+      "merged": 0,
+      "withdrawn": 1,
+      "review_open": 2,
+      "seconds": 0.02
+    }
+  },
+  "register": {
+    "sources": {
+      "crossref": {
+        "active": 18,
+        "deleted": 0,
+        "with_doi": 18,
+        "missing_title": 0,
+        "missing_year": 0
+      },
+      "openalex": {
+        "active": 17,
+        "deleted": 1,
+        "with_doi": 17,
+        "missing_title": 0,
+        "missing_year": 0
+      },
+      "repository": {
+        "active": 9,
+        "deleted": 1,
+        "with_doi": 3,
+        "missing_title": 0,
+        "missing_year": 0
+      }
+    },
+    "match_basis": {
+      "crossref:affiliation_name": 12,
+      "crossref:doi": 5,
+      "crossref:ror": 1,
+      "openalex:affiliation_name": 4,
+      "openalex:ror": 13,
+      "repository:deposited": 9
+    },
+    "works": {
+      "active": 18,
+      "merged_away": 0,
+      "withdrawn": 1,
+      "multi_record": 15,
+      "with_several_versions": 10
+    },
+    "source_mix": {
+      "crossref+openalex": 8,
+      "crossref+openalex+repository": 7,
+      "repository": 2,
+      "openalex": 1
+    },
+    "member_rules": {
+      "anchor": 3,
+      "doi": 35,
+      "fuzzy": 4,
+      "relation": 2
+    },
+    "languages": {
+      "en": 12,
+      "de": 1,
+      "es": 1,
+      "fr": 1,
+      "ja": 1,
+      "ru": 1,
+      "zh": 1
+    },
+    "open_access": {
+      "closed": 15,
+      "green": 3
+    },
+    "departments": {
+      "Civil Engineering": 11,
+      "Computing": 2,
+      "Life Sciences": 2,
+      "Chemistry": 1,
+      "Economics": 1,
+      "Physics": 1
+    },
+    "without_department": 0,
+    "review_open": 2
+  },
+  "warnings": []
+}

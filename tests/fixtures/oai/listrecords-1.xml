@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+  <responseDate>2026-11-20T09:15:03Z</responseDate>
+  <request verb="ListRecords" metadataPrefix="oai_dc" from="2026-01-01T00:00:00Z">https://repository.harrowfield.test/oai/request</request>
+  <ListRecords>
+    <record>
+      <header>
+        <identifier>oai:repository.harrowfield.test:123456789/2001</identifier>
+        <datestamp>2026-02-03T10:11:12Z</datestamp>
+        <setSpec>dept:civil</setSpec>
+        <setSpec>col_123456789_7</setSpec>
+      </header>
+      <metadata>
+        <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+                   xmlns:dc="http://purl.org/dc/elements/1.1/"
+                   xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
+          <dc:title>Chloride diffusion in recycled aggregate concrete under cyclic wetting</dc:title>
+          <dc:creator>Author 1, Test</dc:creator>
+          <dc:creator>Author 2, Test</dc:creator>
+          <dc:subject>concrete durability</dc:subject>
+          <dc:date>2024-05-17</dc:date>
+          <dc:date>2026-02-03T10:11:12Z</dc:date>
+          <dc:type>info:eu-repo/semantics/article</dc:type>
+          <dc:type>info:eu-repo/semantics/acceptedVersion</dc:type>
+          <dc:identifier>https://repository.harrowfield.test/handle/123456789/2001</dc:identifier>
+          <dc:identifier>https://doi.org/10.5555/HIT-J.2024.001</dc:identifier>
+          <dc:language>eng</dc:language>
+          <dc:rights>info:eu-repo/semantics/openAccess</dc:rights>
+          <dc:source>Journal of Applied Test Engineering</dc:source>
+        </oai_dc:dc>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:repository.harrowfield.test:123456789/2002</identifier>
+        <datestamp>2026-02-04T08:00:00Z</datestamp>
+        <setSpec>dept:computing</setSpec>
+      </header>
+      <metadata>
+        <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+                   xmlns:dc="http://purl.org/dc/elements/1.1/">
+          <dc:title>ハロウフィールド工科大学における講義室のグレア評価</dc:title>
+          <dc:creator>Author 25, Test</dc:creator>
+          <dc:date>2022</dc:date>
+          <dc:type>Journal Article</dc:type>
+          <dc:relation>info:eu-repo/semantics/altIdentifier/doi/10.5555/hit-j.2022.014</dc:relation>
+          <dc:language>jpn</dc:language>
+          <dc:rights>info:eu-repo/semantics/restrictedAccess</dc:rights>
+        </oai_dc:dc>
+      </metadata>
+    </record>
+    <resumptionToken expirationDate="2026-11-20T10:15:03Z" completeListSize="3" cursor="0">page-2-of-2</resumptionToken>
+  </ListRecords>
+</OAI-PMH>

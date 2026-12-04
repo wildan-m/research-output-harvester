@@ -1,0 +1,76 @@
+# Research office register for Harrowfield Institute of Technology.
+# The institution, its identifiers, its people and its repository are fictional.
+
+institution:
+  name: Harrowfield Institute of Technology
+  # Identifiers the institution is known by in OpenAlex and in Crossref affiliation metadata.
+  ror_ids:
+    - https://ror.org/0harrow00
+  openalex_ids:
+    - https://openalex.org/I9000000001
+  # Printed affiliation names, as authors write them, in the languages they publish in.
+  # Matching ignores case and tolerates commas, dots and extra spaces between words.
+  affiliation_names:
+    - Harrowfield Institute of Technology
+    - Harrowfield Inst. of Technology
+    - Harrowfield Institute of Tech
+    - Institut de Technologie de Harrowfield
+    - Technische Hochschule Harrowfield
+    - Instituto Tecnológico de Harrowfield
+    - Харроуфилдский технологический институт
+    - ハロウフィールド工科大学
+    - 哈罗菲尔德理工学院
+
+# Departments are recognised from affiliation text (any language) and from the
+# repository's OAI-PMH set memberships.
+departments:
+  - name: Civil Engineering
+    match: [Department of Civil Engineering, Dept. of Civil Engineering, Génie civil, 土木工学科, Кафедра строительства]
+    oai_sets: ["dept:civil"]
+  - name: Computing
+    match: [School of Computing, Department of Computer Science, 情報工学科, Кафедра информатики]
+    oai_sets: ["dept:computing"]
+  - name: Chemistry
+    match: [Department of Chemistry, Fachbereich Chemie, 化学科, Кафедра химии]
+    oai_sets: ["dept:chemistry"]
+  - name: Physics
+    match: [Department of Physics, Département de physique, 物理学科]
+    oai_sets: ["dept:physics"]
+  - name: Life Sciences
+    match: [School of Life Sciences, Departamento de Biología, 生命科学科]
+    oai_sets: ["dept:life"]
+  - name: Economics
+    match: [Department of Economics, 经济学系, Кафедра экономики]
+    oai_sets: ["dept:economics"]
+
+sources:
+  openalex:
+    # Works folder of the snapshot: a local copy, or the public bucket itself.
+    # s3://openalex/data/jsonl/works is read anonymously, without an AWS account.
+    snapshot: s3://openalex/data/jsonl/works
+    s3_region: us-east-1
+  crossref:
+    # The annual public data file: either the downloaded .tar or a folder of its .jsonl.gz / .json.gz files.
+    dump: /data/crossref/public-data-file-2026
+    # Between annual files, DOIs found in OpenAlex or the repository are looked up one by one.
+    api_lookup: true
+    api_base: https://api.crossref.org
+    api_mailto: research-office@harrowfield.test
+    api_rate_per_second: 5
+    api_max_lookups: 2000
+    api_recheck_days: 30
+  repository:
+    endpoint: https://repository.harrowfield.test/oai/request
+    metadata_prefix: oai_dc
+
+linkage:
+  accept: 0.90       # pairs scoring at or above this are merged into one work
+  review: 0.75       # pairs between review and accept wait for a person in the review queue
+  max_block: 500     # blocking tokens shared by more records than this are too common to compare on
+  year_window: 1     # preprints and their published versions are often a year apart
+
+storage:
+  database_url: env:DATABASE_URL
+  work_dir: ./state
+  duckdb_threads: null        # null uses every core
+  duckdb_memory_limit: null   # e.g. "24GB"; null leaves DuckDB's default (80% of RAM)

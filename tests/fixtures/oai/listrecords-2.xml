@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">
+  <responseDate>2026-11-20T09:15:04Z</responseDate>
+  <request verb="ListRecords" resumptionToken="page-2-of-2">https://repository.harrowfield.test/oai/request</request>
+  <ListRecords>
+    <record>
+      <header status="deleted">
+        <identifier>oai:repository.harrowfield.test:123456789/1999</identifier>
+        <datestamp>2026-02-05T00:30:00Z</datestamp>
+        <setSpec>dept:civil</setSpec>
+      </header>
+    </record>
+    <resumptionToken completeListSize="3" cursor="2"/>
+  </ListRecords>
+</OAI-PMH>

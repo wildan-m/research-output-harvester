@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+# local working data: staging databases, scan spill files, generated corpora, run reports
+state/
+corpus/
+bench-corpus/
+/reports/
+*.duckdb
+*.duckdb.wal
+# DuckDB's spill folder when no temp_directory is set
+.tmp/
+.env
